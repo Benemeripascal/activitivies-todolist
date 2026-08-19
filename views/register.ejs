@@ -1,0 +1,62 @@
+
+<!--  -->
+
+
+<div class="row mt-5">
+
+    <div class="col-md-6 m-auto">
+        <h1 class="text-center"><i class=" fa fa-facebook-square fa-3x"></i></h1>
+        <div class="card card-body ">
+            <%- include('./portial/message.ejs')%>
+            
+            <form action="/user/register" method="post">
+                <div class="form-group">
+                    <label for="name">name</label>
+                    <input 
+                    type="names"
+                     name="names" 
+                     id="names" 
+                     class="form-control"
+                     value="<%= typeof names != 'undefined'? names: '' %>"
+                     placeholder="Enter your namw"
+                     >
+                </div>
+                <div class="form-group">
+                    <label for="name">Email</label>
+                    <input 
+                    type="email"
+                     name="email" 
+                     id="email" 
+                     class="form-control"
+                     value="<%= typeof email != 'undefined'? email: '' %>"
+                     placeholder="Enter your email"
+                     >
+                </div>
+                <div class="form-group">
+                    <label for="name">passowrd</label>
+                    <input 
+                    type="password"
+                     name="password"
+                     id="password"
+                     class="form-control"
+                     value="<%= typeof password != 'undefined'? password: '' %>"
+                     placeholder="Enter your password"
+                     >
+                </div>
+                <div class="form-group">
+                    <label for="name">confirm passowrd</label>
+                    <input 
+                    type="password"
+                     name="password2" 
+                     id="password2"
+                     class="form-control"
+                     value="<%= typeof password2 != 'undefined'? password2: '' %>"
+                     placeholder="re-enter your password2"
+                     >
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" >register</button>
+            </form>
+           <!-- <p class="lead mt-4">have an account <a href="/user/login">login</a></p> -->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fontawesome.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <h1>My Tasks</h1>
+
+            <p>Stay organized and productive.</p>
+
+        </header>
+
+        <div class="stats">
+
+            <div class="card">
+                <h2>12</h2>
+                <span>Total</span>
+            </div>
+
+            <div class="card">
+                <h2>8</h2>
+                <span>Completed</span>
+            </div>
+
+            <div class="card">
+                <h2>4</h2>
+                <span>Pending</span>
+            </div>
+
+        </div>
+
+        <div class="progress">
+
+            <div class="progress-top">
+
+                <span>Progress</span>
+
+                <span>67%</span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div class="fill"></div>
+
+            </div>
+
+        </div>
+
+        <div class="search-box">
+
+            <i class="fa fa-search"></i>
+
+            <input type="text" placeholder="Search task...">
+
+        </div>
+
+        <div class="task-input">
+
+            <input id="task" type="text" placeholder="What needs to be done?">
+
+            <button id="Send_records">
+
+                <i class="fa fa-plus"></i>
+
+                Add
+
+            </button>
+
+
+        </div>
+        <p id="error" style=" padding-bottom: 25px;color:red;margin-top: 5px;"></p>
+        <ul class="tasks">
+            <% if(result.length> 0){ %>
+                <%result.forEach(e=>{%>
+                    <li id="" update="<%= e.id %>" class=<%=e.isComplated ? 'completed' :' '%>>
+
+                        <div class="left">
+
+                            <input id="Update_element" type="checkbox"<%=e.isComplated ? 'checked' :' '%> >
+
+                            <div>
+
+                                <h3><%= e.title %></h3>
+
+                                <p><%= e.createdAt.toLocaleString() %></p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="right">
+
+                            <span task_id ="<%= e.id %>" id="Delettask" class="high"><i class="fa fa-trash"></i></span>
+
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+
+                        </div>
+
+                    </li>
+                    <% })%>
+                        <%} %>
+
+
+                         
+
+
+        </ul>
+        
+
+        <button class="floating">
+
+            <!-- <i class="fa fa-plus"></i> -->
+            
+            <a href="/logout" style="color: #fff;text-decoration: none;">
+                logOut
+            </a>
+
+        </button>
+
+    </div>
+
+</body>
+<script>
+    const send_records = document.querySelector("#Send_records");
+    const input_value = document.getElementById("task");
+    const Delettask = document.querySelectorAll("#Delettask");
+    const Update_element = document.querySelectorAll("#Update_element")
+    let records = [];
+    document.addEventListener("DOMContentLoaded", toala());
+    async function toala () {
+       try {
+            const request = await fetch("/allRecords");
+            const response = await request.json();
+            if(response.sent){
+                const {total,notcomplete,complete, resp} = response.message;
+                records = resp;
+                document.querySelector(".stats .card:nth-child(1) h2").textContent = total;
+                document.querySelector(".stats .card:nth-child(2) h2").textContent = complete;
+                document.querySelector(".stats .card:nth-child(3) h2").textContent = notcomplete;
+                // setting the percentage of the progress bar
+                const percentage = total === 0 ? 0 : Math.round((complete / total) * 100);
+                  
+                document.querySelector(".progress-bar .fill").style.width = `${percentage}%`;
+                // showing the percentage in the progress bar
+                document.querySelector(".progress-top span:nth-child(2)").textContent = `${percentage}%`;
+
+            }
+        } catch (err) {
+            console.log(err)
+        }
+    }
+   
+  
+    input_value.addEventListener("input", function () {
+        if (document.querySelector("#error").textContent !== "") {
+            document.querySelector("#error").textContent = "";
+        };
+    });
+
+    send_records.addEventListener("click", async function () {
+        if (input_value.value === "") {
+            return document.querySelector("#error").textContent = "Tasks is required"
+        };
+        // sending the request to the server
+        const tasks_content = {
+            title: input_value.value
+        };
+
+        try{
+            // let abort = AbortController()
+            const request = await fetch("/newList",{
+                method:"POST",
+                body:JSON.stringify(tasks_content),
+                headers:{'content-type': 'application/json'}
+            });
+            const response = await request.json();
+            
+            if(response.sent){
+                toala();
+                 input_value.value = "";
+                 window.location.reload();
+            }
+            console.log(response)
+          return  document.querySelector("#error").textContent = "Task is required"
+        }
+        catch(err){
+            
+        }
+    }) 
+
+    // deleting task from the database 
+    Delettask.forEach(element=>{
+        element.addEventListener("click", async () => {
+                let tasks_id = element.getAttribute("task_id");
+                try{
+                    const request = await fetch(`/task/${tasks_id}`)
+                    const response = await request.json();
+                    if(response.sent){
+                        toala();
+                      let mainElement = element.parentElement.closest('li');
+                      
+                        mainElement.remove();
+                    }
+                }
+                
+                catch(err){
+                    console.log(err)
+                }
+        })
+    })
+
+// searching for a task
+    const searchInput = document.querySelector(".search-box input");
+    const tasks = document.querySelectorAll(".tasks li");
+    console.log(searchInput)
+    searchInput.addEventListener("input", async () => {
+        keys = ['title', 'isComplated'];
+
+        
+        const search = records.filter((e) => keys.some((key) => e[key].toString().toLowerCase().includes(searchInput.value.toLowerCase())));
+        
+        tasks.forEach((task) => {
+            const taskTitle = task.querySelector("h3").textContent.toLowerCase();
+            const taskCompleted = task.querySelector("input[type='checkbox']").checked;
+            const isMatch = search.some((e) => e.title.toLowerCase() === taskTitle && e.isComplated === taskCompleted);
+            if (isMatch) {
+                task.style.display = "flex";
+            } else {
+                task.style.display = "none";
+            }
+        });
+
+      
+
+    })
+
+
+    
+
+
+
+
+
+
+    // updating the task if complete or not
+    Update_element.forEach(element => {
+       
+            element.addEventListener("click", async () => {
+              let checkedElement = element.checked;
+              const update_id = element.closest("li").getAttribute('update');
+             
+                try{
+                    const request = await fetch(`/taskupdate/${update_id}`)
+                    const response = await request.json();
+                    if(response.sent){
+                        toala();
+               
+                    }
+                }catch(err){
+                    console.log(err)
+                }
+            })
+        })
+
+   
+    </script>
+
+</html>

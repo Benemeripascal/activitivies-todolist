@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Login UI</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <style>
+        /* ===========================
+   GOOGLE FONT
+=========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background: #1d4ed8; */
+            overflow-x: hidden;
+            padding: 40px;
+        }
+
+        /* ===========================
+      CONTAINER
+=========================== */
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+
+            width: 1100px;
+            min-height: 550px;
+
+            display: flex;
+
+            background: #fff;
+
+            border-radius: 35px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .18);
+
+        }
+
+        /* ===========================
+      LEFT PANEL
+=========================== */
+
+        .left-panel {
+
+            flex: 1;
+
+            position: relative;
+            z-index: 999;
+
+            background: linear-gradient(135deg,
+                    #4F7CF3,
+                    #2F5CE6);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+
+        }
+
+        /* Large Curve */
+
+        .left-panel::before {
+
+            content: "";
+
+            position: absolute;
+
+            right: -180px;
+
+            top: -100px;
+
+            width: 550px;
+
+            height: 850px;
+
+            background: linear-gradient(135deg,
+                    #4F7CF3,
+                    #2F5CE6);
+
+            border-radius: 55%;
+
+        }
+
+        /* Decorative circles */
+
+        .top-circle {
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, .12);
+
+            top: -80px;
+            left: -80px;
+
+        }
+
+        .bottom-circle {
+
+            position: absolute;
+
+            width: 240px;
+            height: 240px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, .08);
+
+            bottom: -90px;
+            left: -90px;
+
+        }
+
+        .center-circle {
+
+            position: absolute;
+
+            width: 130px;
+            height: 130px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, .10);
+
+            right: 90px;
+            top: 100px;
+
+        }
+
+        /* ===========================
+      CONTENT
+=========================== */
+
+        .content {
+
+            position: relative;
+
+            z-index: 5;
+
+            color: #fff;
+
+            max-width: 330px;
+
+            margin-right: 120px;
+
+        }
+
+        .content h1 {
+
+            font-size: 58px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 18px;
+
+        }
+
+        .content h3 {
+
+            font-size: 22px;
+
+            margin-bottom: 18px;
+
+            font-weight: 600;
+
+        }
+
+        .content p {
+
+            line-height: 1.8;
+
+            opacity: .92;
+
+            font-size: 15px;
+
+        }
+
+        /* ===========================
+      RIGHT PANEL
+=========================== */
+
+        .right-panel {
+
+            flex: 1;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 60px;
+
+        }
+
+        .form-box {
+
+            width: 100%;
+            /* max-width:380px; */
+
+        }
+
+        .form-box h1 {
+
+            font-size: 42px;
+
+            color: #222;
+
+            margin-bottom: 10px;
+
+        }
+
+        .subtitle {
+
+            color: #777;
+
+            margin-bottom: 35px;
+
+            line-height: 1.6;
+
+        }
+
+        /* ===========================
+      INPUTS
+=========================== */
+
+        .input-box {
+
+            width: 100%;
+
+            height: 58px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 22px;
+
+            margin-top: 20px;
+
+            transition: .3s;
+
+        }
+
+        .input-box:hover {
+
+            border-color: #2f5ce6;
+
+        }
+
+        .input-box i {
+
+            color: #888;
+
+            margin-right: 15px;
+
+            font-size: 17px;
+
+        }
+
+        .input-box input {
+
+            flex: 1;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            font-size: 15px;
+
+        }
+
+        .password-box span {
+
+            color: #2f5ce6;
+
+            font-size: 13px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+        }
+
+        /* button */
+        .login-btn {
+            width: 100%;
+            padding: 12px 19px;
+            background-color: #1d4ed8;
+            color: #fff;
+            border: none;
+            outline: none;
+            border-radius: 9px;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        /* ===========================
+      OPTIONS
+=========================== */
+
+        .options {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 28px;
+
+            font-size: 14px;
+
+        }
+
+        .options label {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #555;
+
+        }
+
+        .options a {
+
+            color: #2f5ce6;
+
+            text-decoration: none;
+
+        }
+
+        .options a:hover {
+
+            text-decoration: underline;
+
+        }
+
+        /* button  */
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+           
+
+            <h3></h3>
+        <form class="login-card" action="/register" method="post">
+
+            <!-- LEFT SIDE -->
+
+            <div class="left-panel">
+
+                <div class="top-circle"></div>
+                <div class="bottom-circle"></div>
+                <div class="center-circle"></div>
+
+                <div class="content">
+
+                    <h1>WELCOME</h1>
+
+                    <h3>YOUR HEADLINE NAME</h3>
+
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur
+                        adipisicing elit. Adipisci nostrum
+                        repellendus vero nihil illum
+                        perspiciatis.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="right-panel" >
+
+                <div class="form-box">
+
+
+                    <h1>Sign Up</h1>
+
+                    <p class="subtitle">
+                        Lorem ipsum dolor sit amet,
+                        consectetur adipisicing elit.
+                    </p>
+                    <!-- message -->
+                    <% if(typeof errors !='undefined' ) { %> 
+                        <% if (errors && errors.exist) { %>
+                            <h4
+                                style="width: 100%;background-color: #d35959;color: #fff; padding: 12px 19px; margin-bottom: 12px;border-radius: 7px;">
+                                <%= errors.exist %>
+                            </h4>
+                            <% } %>
+                       
+                    <%}%>
+
+                    <% if(typeof errors !='undefined' ) {  %>
+                        <% if (errors && errors.message) { %>
+                            <h4
+                                style="width: 100%;background-color: #d35959;color: #fff; padding: 12px 19px; margin-bottom: 12px;border-radius: 7px;">
+                                <%= errors.message %>
+                            </h4>
+                            <% } %>
+                    
+                                <%}%>
+                    <!-- Username -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input value="<%= typeof email != 'undefined'? email: '' %>" type="text" name="email" placeholder="Email">
+
+                    </div>
+                    
+                   
+
+                    <!-- Password -->
+
+                    <div class="input-box password-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input value="<%= typeof password != 'undefined'? password: '' %>" type="password" name="password" placeholder="Password" id="password">
+
+                        <span id="togglePassword">
+                            SHOW
+                        </span>
+
+                    </div>
+                    <% if(typeof errors !='undefined' ) {  %>
+                        <% if (errors && errors.password) { %>
+                            <span style="color: #d35959; margin-left: 12px; font-size: 12px;">
+                                <%= errors.password%>
+                            </span>
+                            <% } %>
+                    
+                                <%}%>
+                 
+                    <div class="input-box password-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input value="<%= typeof compwd != 'undefined'? compwd: '' %>" type="password" name="compwd" placeholder="Compare password" id="password">
+
+                        <!-- <span id="togglePassword">
+                            SHOW
+                        </span> -->
+
+                    </div>
+
+
+                    <!-- Options -->
+<% if(typeof errors !='undefined' ) { %>
+    <% if (errors && errors.compare) { %>
+        <span style="color: #d35959; margin-left: 12px; font-size: 12px;">
+            <%= errors.compare%>
+        </span>
+        <% } %>
+
+            <%}%>
+                    <div class="options">
+
+                        <label>
+
+                            <input type="checkbox">
+
+                            Remember me
+
+                        </label>
+
+                        <a href="#">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                    <!-- Button -->
+
+                    <button type="submit" class="login-btn">
+                        Register
+                    </button>
+
+                    
+
+                    <p class="signup">
+
+                        Have an account?
+
+                        <a href="/login">
+                            Sign in
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </form>
+        <!-- formend -->
+
+    </div>
+
+    <!-- <script src="script.js"></script> -->
+
+</body>
+
+</html>
